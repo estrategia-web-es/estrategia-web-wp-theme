@@ -1,6 +1,6 @@
 // NIVEL: BANCO DE TRABAJO — not a test. The WordPress.org package of the theme.
 //
-//   node tools/wporg.mjs zip          dist/estrategia-web-<version>.zip from HEAD (what gets uploaded)
+//   node tools/wporg.mjs zip          dist/estrategiaweb-base-<version>.zip from HEAD (what gets uploaded)
 //   node tools/wporg.mjs check        the zip, then Theme Check on it in Playground; exit 1 if REQUIRED
 //   node tools/wporg.mjs screenshot   regenerates screenshot.png (1200x900) from the working tree
 //
@@ -34,7 +34,7 @@ import { load } from "../tests/deps.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
-const SLUG = "estrategia-web";
+const SLUG = "estrategiaweb-base";
 const CLI_VERSION = "3.1.61";
 const CLI_DIR = path.join(ROOT, "tools", ".cache", `playground-cli-${CLI_VERSION}`);
 const CLI = path.join(CLI_DIR, "node_modules", "@wp-playground", "cli", "wp-playground.js");
@@ -71,7 +71,7 @@ function zip() {
   const t = spawnSync("tar", ["-t"], { input: tarOfHead(), encoding: "utf8" });
   const entries = (t.stdout || "").split("\n").filter((e) => e && !e.endsWith("/"));
   if (t.status !== 0 || !entries.length) throw new Error(`could not list the package: ${t.stderr}`);
-  const dev = entries.filter((e) => /^estrategia-web\/(tests|tools)\/|^estrategia-web\/README\.md$/.test(e));
+  const dev = entries.filter((e) => /^estrategiaweb-base\/(tests|tools)\/|^estrategiaweb-base\/README\.md$/.test(e));
   if (dev.length) throw new Error(`development files in the zip (missing export-ignore?):\n  ${dev.slice(0, 10).join("\n  ")}`);
   for (const must of ["style.css", "readme.txt", "theme.json", "templates/index.html", "screenshot.png"]) {
     if (!entries.includes(`${SLUG}/${must}`)) throw new Error(`${must} is missing from the zip (WordPress.org requires it)`);

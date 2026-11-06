@@ -38,7 +38,7 @@
  * - Test: tests/page-loads.test.mjs does not check it; the child does
  *   (Lavandería, tests/render-blocking.test.mjs, level 3).
  *
- * @package estrategia-web
+ * @package estrategiaweb-base
  */
 
 defined( 'ABSPATH' ) || exit;

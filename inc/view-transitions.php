@@ -20,7 +20,7 @@
  * is cached; locally, use WP_DEVELOPMENT_MODE='theme' to see the change
  * without flushing the cache. Test: tests/view-transitions.test.mjs.
  *
- * @package estrategia-web
+ * @package estrategiaweb-base
  */
 
 defined( 'ABSPATH' ) || exit;

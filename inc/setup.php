@@ -7,20 +7,18 @@
  *   LOCALE, not by domain: languages/es_ES.l10n.php and es_ES.po. That is how
  *   WordPress looks for them inside a theme folder (wp-includes/l10n.php,
  *   _load_textdomain_just_in_time: "{$path}{$locale}.mo"). The name
- *   "estrategia-web-es_ES" only works in wp-content/languages/themes/. That is
+ *   "estrategiaweb-base-es_ES" only works in wp-content/languages/themes/. That is
  *   the trap: with the long name the file is there, has the right size and is
  *   not used.
  * - The child has ITS OWN domain (the child's slug) and its own folder: it does
- *   not mix strings with "estrategia-web".
- * - 1.1.0: the Estrategia Web plugin uses the SAME domain. Since WordPress 6.7
- *   each domain has ONE folder for just-in-time loading, and it is this one:
- *   the plugin does not override it, it forces this load and merges its own
- *   file into it (see EstrategiaWeb\Plugin::load_textdomain in the plugin). If
- *   someone changes this line to load_textdomain() or changes its folder, look
- *   there; the test that guards it is tests/page-loads.test.mjs ("404
+ *   not mix strings with "estrategiaweb-base".
+ * - 2.0.0: the theme has its own domain, as the plugin has had its own
+ *   (estrategiaweb-toolkit) since it moved to WordPress.org: they no longer
+ *   share one. If someone changes this line to load_textdomain() or changes
+ *   its folder, the test that guards it is tests/page-loads.test.mjs ("404
  *   untranslated").
  *
- * @package estrategia-web
+ * @package estrategiaweb-base
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -29,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  * Registers the theme text domain and theme supports.
  */
 function estrategia_web_setup(): void {
-	load_theme_textdomain( 'estrategia-web', get_template_directory() . '/languages' );
+	load_theme_textdomain( 'estrategiaweb-base', get_template_directory() . '/languages' );
 
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'editor-styles' );

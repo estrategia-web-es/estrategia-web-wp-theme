@@ -15,7 +15,7 @@ require_once WP_PLUGIN_DIR . '/theme-check/checkbase.php';
 
 global $themechecks;
 try {
-	run_themechecks_against_theme( wp_get_theme( 'estrategia-web' ), 'estrategia-web' );
+	run_themechecks_against_theme( wp_get_theme( 'estrategiaweb-base' ), 'estrategiaweb-base' );
 	$estrategia_web_out = array();
 	foreach ( $themechecks as $estrategia_web_check ) {
 		foreach ( (array) $estrategia_web_check->getError() as $estrategia_web_msg ) {

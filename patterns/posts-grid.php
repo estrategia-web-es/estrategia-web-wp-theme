@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Posts grid
- * Slug: estrategia-web/posts-grid
+ * Slug: estrategiaweb-base/posts-grid
  * Inserter: no
  * Description: The list of posts of index, archive and search: a grid of cards (featured image, category, title, excerpt, date and reading time) with numbered pagination.
  *
@@ -25,7 +25,7 @@
  * - The trap: core/post-time-to-read shows a RANGE («4–6 minutes») by
  *   default; displayAsRange:false gives one number.
  *
- * @package estrategia-web
+ * @package estrategiaweb-base
  */
 
 ?>
@@ -57,6 +57,6 @@
 <!-- /wp:query-pagination -->
 
 <!-- wp:query-no-results -->
-<!-- wp:pattern {"slug":"estrategia-web/no-results"} /-->
+<!-- wp:pattern {"slug":"estrategiaweb-base/no-results"} /-->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query -->

@@ -69,7 +69,7 @@
  *   many blocks with stylesheets, the largest go back to being <link>s.
  *   Nothing breaks: they block, as before.
  *
- * @package estrategia-web
+ * @package estrategiaweb-base
  */
 
 defined( 'ABSPATH' ) || exit;

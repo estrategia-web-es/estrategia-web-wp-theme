@@ -11,7 +11,7 @@
  */
 require_once '/wordpress/wp-load.php';
 
-switch_theme( 'estrategia-web' );
+switch_theme( 'estrategiaweb-base' );
 update_option( 'blogname', 'Studio Norte' );
 update_option( 'blogdescription', '' );
 

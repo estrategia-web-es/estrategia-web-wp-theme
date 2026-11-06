@@ -51,7 +51,7 @@
  *   templates): elsewhere, it stays in the HTML doing nothing.
  * - Test: the child checks it (Lavandería, tests/render-blocking.test.mjs).
  *
- * @package estrategia-web
+ * @package estrategiaweb-base
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -39,7 +39,7 @@ function read( file ) {
 }
 
 const placeholders = ( s ) => [ ...s.matchAll( /%(?:\d+\$)?[sd]/g ) ].map( ( m ) => m[ 0 ] ).sort().join( ' ' );
-const pot = read( 'estrategia-web.pot' );
+const pot = read( 'estrategiaweb-base.pot' );
 const locales = fs.readdirSync( langDir ).filter( ( f ) => /^[a-z]{2,3}(_[A-Z]{2})?\.po$/.test( f ) );
 assert.ok( locales.includes( 'es_ES.po' ) && locales.includes( 'ca.po' ), `es_ES and ca expected, found: ${ locales.join( ', ' ) }` );
 

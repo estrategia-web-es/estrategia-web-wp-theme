@@ -1,4 +1,4 @@
-=== Estrategia Web ===
+=== EstrategiaWeb Base ===
 Contributors: estrategiaweb
 Requires at least: 7.1
 Tested up to: 7.1
@@ -10,7 +10,7 @@ A neutral block theme to build small business sites on, with the brand in a chil
 
 == Description ==
 
-Estrategia Web is a block theme made to be a parent: templates, template parts and a base theme.json with a spacing scale, fluid typography and a neutral palette. It carries no branding on purpose. Each site adds its colours, fonts and patterns in a child theme, so the parent can be updated without touching any of that.
+EstrategiaWeb Base is a block theme made to be a parent: templates, template parts and a base theme.json with a spacing scale, fluid typography and a neutral palette. It carries no branding on purpose. Each site adds its colours, fonts and patterns in a child theme, so the parent can be updated without touching any of that.
 
 * Templates for the front page, pages, posts, archives, search and 404.
 * System fonts and no build step: nothing to download before the first paint.
@@ -19,19 +19,22 @@ Estrategia Web is a block theme made to be a parent: templates, template parts a
 
 = Recommended plugin =
 
-The footer includes a WhatsApp button block from the Estrategia Web plugin. Without the plugin the theme works the same and the button is simply not shown.
+The footer includes a WhatsApp button block from the EstrategiaWeb Toolkit plugin. Without the plugin the theme works the same and the button is simply not shown.
 
 == Frequently Asked Questions ==
 
 = How do I add my brand? =
 
-Create a child theme with `Template: estrategia-web` in its style.css and redefine the palette, font and size slugs in its theme.json. The parent's templates pick them up.
+Create a child theme with `Template: estrategiaweb-base` in its style.css and redefine the palette, font and size slugs in its theme.json. The parent's templates pick them up.
 
-= Does it need the Estrategia Web plugin? =
+= Does it need the EstrategiaWeb Toolkit plugin? =
 
 No. The plugin adds blocks the theme can use (WhatsApp button, map, carousel, language switcher); without it, those blocks are not rendered and there is no error.
 
 == Changelog ==
+
+= 2.0.0 =
+* Renamed to EstrategiaWeb Base (slug and text domain estrategiaweb-base). Child themes must change their Template line.
 
 = 1.3.0 =
 * Blog templates: post cards in listings, single post with author box, related posts and comments.
@@ -43,8 +46,8 @@ No. The plugin adds blocks the theme can use (WhatsApp button, map, carousel, la
 
 == Copyright ==
 
-Estrategia Web WordPress Theme, (C) 2026 Estrategia Web.
-Estrategia Web is distributed under the terms of the GNU GPL.
+EstrategiaWeb Base WordPress Theme, (C) 2026 Estrategia Web.
+EstrategiaWeb Base is distributed under the terms of the GNU GPL.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

@@ -1,11 +1,11 @@
 <?php
 /**
- * Estrategia Web — parent block theme.
+ * EstrategiaWeb Base — parent block theme.
  *
  * This file only loads inc/*.php. The logic lives there, one file per concern
  * (setup, core blocks, transitions, performance). Since 1.1.0 the theme
  * registers no blocks: the carousel, the map, WhatsApp and the language
- * switcher are modules of the Estrategia Web plugin, just like the cookie
+ * switcher are modules of the EstrategiaWeb Toolkit plugin, just like the cookie
  * notice (which moved out in 0.7.0). A new block goes there.
  *
  * How to maintain:
@@ -19,7 +19,7 @@
  *   after_setup_theme...). That is why there are no "pluggable" functions here
  *   (if ! function_exists): the child changes behaviour with filters.
  *
- * @package estrategia-web
+ * @package estrategiaweb-base
  */
 
 defined( 'ABSPATH' ) || exit;

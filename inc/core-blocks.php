@@ -19,7 +19,7 @@
  *   "transition: transform …" on the icon); if a site does not animate, look
  *   at the child's stylesheets first.
  *
- * @package estrategia-web
+ * @package estrategiaweb-base
  */
 
 defined( 'ABSPATH' ) || exit;

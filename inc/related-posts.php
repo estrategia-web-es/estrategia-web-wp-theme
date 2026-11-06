@@ -20,7 +20,7 @@
  *   the post-template block, whose context carries it. Outside a single post
  *   (get_queried_object_id() is not a post) nothing changes.
  *
- * @package estrategia-web
+ * @package estrategiaweb-base
  */
 
 defined( 'ABSPATH' ) || exit;

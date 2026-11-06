@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Single post
- * Slug: estrategia-web/single-post
+ * Slug: estrategiaweb-base/single-post
  * Inserter: no
  * Description: The body of templates/single.html: breadcrumbs, category, title, byline (author, date, reading time), featured image, then the content with an aside (author box and related posts), previous/next links and comments.
  *
@@ -39,7 +39,7 @@
  *   editor may drop unknown keys of «query» when the template is saved from
  *   the Site Editor (then it lists the latest posts, current one included).
  *
- * @package estrategia-web
+ * @package estrategiaweb-base
  */
 
 ?>
@@ -71,7 +71,7 @@
 <!-- wp:column {"width":"30%","className":"estrategia-web-single__aside"} -->
 <div class="wp-block-column estrategia-web-single__aside" style="flex-basis:30%"><!-- wp:group {"className":"estrategia-web-single__author","style":{"spacing":{"blockGap":"var:preset|spacing|8"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group estrategia-web-single__author"><!-- wp:paragraph {"className":"estrategia-web-single__label"} -->
-<p class="estrategia-web-single__label"><?php echo esc_html__( 'About the author', 'estrategia-web' ); ?></p>
+<p class="estrategia-web-single__label"><?php echo esc_html__( 'About the author', 'estrategiaweb-base' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:post-author {"avatarSize":64,"showAvatar":false,"showBio":true} /--></div>
@@ -79,7 +79,7 @@
 
 <!-- wp:query {"queryId":7,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":"","estrategiaWebRelated":true},"className":"estrategia-web-related","layout":{"type":"default"}} -->
 <div class="wp-block-query estrategia-web-related"><!-- wp:paragraph {"className":"estrategia-web-single__label"} -->
-<p class="estrategia-web-single__label"><?php echo esc_html__( 'Related posts', 'estrategia-web' ); ?></p>
+<p class="estrategia-web-single__label"><?php echo esc_html__( 'Related posts', 'estrategiaweb-base' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:post-template {"className":"estrategia-web-related__list","layout":{"type":"default"}} -->

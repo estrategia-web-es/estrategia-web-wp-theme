@@ -56,7 +56,7 @@ export function start( { log = false } = {} ) {
 		'--wp=7.1',
 		'--php=8.3',
 		`--port=${ PORT }`,
-		'--mount-dir', repo, '/wordpress/wp-content/themes/estrategia-web',
+		'--mount-dir', repo, '/wordpress/wp-content/themes/estrategiaweb-base',
 		'--mount-dir', path.join( repo, 'tests/fixtures/estrategia-web-hijo-prueba' ), '/wordpress/wp-content/themes/estrategia-web-hijo-prueba',
 		'--mount-dir', path.join( repo, 'tests/fixtures/setup' ), '/wordpress/wp-content/estrategia-web-fixtures',
 		'--mount-dir', PLUGIN, '/wordpress/wp-content/plugins/estrategia-web',

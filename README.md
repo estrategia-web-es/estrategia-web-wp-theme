@@ -1,4 +1,4 @@
-# Estrategia Web — WordPress parent theme
+# EstrategiaWeb Base — WordPress parent theme
 
 **Block** parent theme shared by all of David's WordPress sites. Each site has
 a **child theme** copied from a template, and the child belongs to the project
@@ -18,8 +18,8 @@ from day one. The decision and its three conditions are in
 - **The cookie notice is not here either since 0.7.0**: it is the `consent`
   module of the same plugin. Without it there is no notice, and the map still
   works in two clicks.
-- It is installed in `wp-content/themes/estrategia-web/` (the folder slug is
-  `estrategia-web`: children name it in `Template: estrategia-web`).
+- It is installed in `wp-content/themes/estrategiaweb-base/` (the folder slug is
+  `estrategiaweb-base`: children name it in `Template: estrategiaweb-base`).
 - No build step: neither `@wordpress/scripts` nor `node_modules`.
 
 ## What goes here and what does not
@@ -60,7 +60,7 @@ tokens); if they are **something else**, to the child.
     templates/           index, front-page, page, single, archive, search, 404
     parts/               header, footer, navigation-overlay
     patterns/            404, no-results (translatable texts of the templates)
-    languages/           estrategia-web.pot · es_ES.po · es_ES.l10n.php
+    languages/           estrategiaweb-base.pot · es_ES.po · es_ES.l10n.php
     tests/               browser tests + test WordPress (Playground)
     tools/i18n.mjs       extracts, merges and generates the translations
     tools/static-map.mjs static image of a map (OpenStreetMap) for estrategia-web/map
@@ -99,7 +99,7 @@ colours.
 
 1. Copy the child template (separate repo; until it exists, the minimum is
    the one in `tests/fixtures/estrategia-web-hijo-prueba/`): `style.css` with
-   `Template: estrategia-web` and its own `Text Domain`.
+   `Template: estrategiaweb-base` and its own `Text Domain`.
 2. The child's `theme.json`: the palette with the nine slugs, the brand's
    fonts, section styles in `styles/`.
 3. The child's `functions.php`, if the site has optional cookies (the notice
@@ -155,7 +155,7 @@ block that changes). Each version has its git tag and its changelog entry.
 
 Installable package, without tests or tools (`.gitattributes`):
 
-    git archive --format=zip --prefix=estrategia-web/ -o estrategia-web-0.1.0.zip v0.1.0
+    git archive --format=zip --prefix=estrategiaweb-base/ -o estrategiaweb-base-2.0.0.zip v2.0.0
 
 **The deployment trap:** whatever is touched in the Site Editor is saved in
 the database and **overrides the theme's files**, the parent's too. A parent
@@ -188,7 +188,7 @@ one to use**:
   `spectra-one-child`), and those do not hide anything.
 
 **Where this is going: WordPress.org, for native deployment** (David,
-05-11-2026). The theme is being published there (slug `estrategia-web`) so
+05-11-2026). The theme is being published there (slug `estrategiaweb-base`) so
 that sites update it from their own dashboard, like any other theme,
 instead of each site's deployer pushing a package. On 05-11-2026 it is
 **not published yet** (the WordPress.org API answers «Theme not found»).
@@ -253,17 +253,17 @@ calls do nothing and the map works in two clicks (the plugin's `modules/map/test
 ## Strings and translations (row 11)
 
 `msgid` in English in the code (`__()`, `_x()`, `wp.i18n.__`), domain
-`estrategia-web`. It is translated in `languages/es_ES.po` and regenerated:
+`estrategiaweb-base`. It is translated in `languages/es_ES.po` and regenerated:
 
     node tools/i18n.mjs
 
-Which updates `estrategia-web.pot`, merges the `.po` and generates
+Which updates `estrategiaweb-base.pot`, merges the `.po` and generates
 `es_ES.l10n.php` (WordPress 6.5+ PHP format, no `.mo`). Since 1.1.0 the theme
 no longer has editor scripts; the blocks' strings are in the plugin's `.po`,
-which uses the SAME domain (`estrategia-web`): WordPress joins both files.
+with its own domain (`estrategiaweb-toolkit`).
 What remained in `es_ES.po` as `#~` are the strings of the former blocks,
 obsolete. **Inside a theme the file is named after the locale
-(`es_ES.l10n.php`), not `estrategia-web-es_ES`**: with the long name it is
+(`es_ES.l10n.php`), not `estrategiaweb-base-es_ES`**: with the long name it is
 there, has the right size and is not loaded (see `inc/setup.php`).
 
 ## Working on this repo
@@ -326,6 +326,21 @@ permalinks return the home page with 200 (the 404 is tested with `?name=`);
 and killing the parent does not kill the children (`taskkill /T`).
 
 ## Versions
+
+### 2.0.0 — 06-11-2026 (MAJOR: name change for WordPress.org, child themes MUST be touched)
+
+The directory rejects a name that is not distinctive and any name with
+«theme» in it, so the parent becomes **EstrategiaWeb Base**: folder, slug and
+text domain `estrategiaweb-base`, and its four patterns are
+`estrategiaweb-base/…`.
+
+- **What to change in a child:** `Template: estrategiaweb-base` in its
+  `style.css`, IN THE SAME DEPLOY that installs the parent in its new folder
+  (a child whose parent is not there falls back to a broken theme). Also any
+  path or pattern slug of its own that names the old folder.
+- **What does not change:** the blocks `estrategia-web/…` and
+  `estrategia-web-site/consent` (they are the plugin's, and saved content
+  names them), the CSS classes, handles and PHP functions, and the repo's name.
 
 One entry per version, newest on top: what changes and whether any child
 needs touching. Whoever bumps the version (`style.css` header and `version`
