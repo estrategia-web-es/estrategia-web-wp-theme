@@ -29,7 +29,7 @@ Create a child theme with `Template: estrategiaweb-base` in its style.css and re
 
 = Does it need the EstrategiaWeb Toolkit plugin? =
 
-No. The plugin adds blocks the theme can use (WhatsApp button, map, carousel, language switcher); without it, those blocks are not rendered and there is no error.
+No. The plugin (https://wordpress.org/plugins/estrategiaweb-toolkit/) adds blocks the theme can use (WhatsApp button, map, carousel, language switcher); without it, those blocks are not rendered and there is no error.
 
 == Changelog ==
 
