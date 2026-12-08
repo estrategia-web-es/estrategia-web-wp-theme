@@ -33,6 +33,9 @@ No. The plugin (https://wordpress.org/plugins/estrategiaweb-toolkit/) adds block
 
 == Changelog ==
 
+= 2.0.1 =
+* Theme URI now points to the theme page, https://estrategiaweb.es/tema-base/.
+
 = 2.0.0 =
 * Renamed to EstrategiaWeb Base (slug and text domain estrategiaweb-base). Child themes must change their Template line.
 
