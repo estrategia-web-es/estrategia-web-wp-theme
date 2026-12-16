@@ -36,6 +36,37 @@ Tags: full-site-editing, block-patterns, translation-ready
 }
 
 /*
+ * Selects (01-12-2026): the browser's own arrow sits against the right border
+ * whatever padding the field has, so every form of every site showed it glued
+ * to the edge (David: «la flecha, también recurrente»; espanacoopera.com's
+ * contribution form). theme.json cannot style a select's arrow.
+ * - The arrow is drawn with two gradients in currentColor: it takes each
+ *   site's text colour with no SVG to recolour, and sits 1em from the border,
+ *   the same air the text has on the left (the plugin's forms use ~14 px).
+ * - Only single-line selects: a list box ([multiple], [size]) has no arrow.
+ * - The selector is NOT :where() on purpose: it must beat the forms module's
+ *   «.estrategia-web-forms__field select { background: transparent }», whose
+ *   shorthand would wipe the arrow. Specificity (0,2,1) against (0,1,1).
+ * How to maintain: a child that wants another arrow overrides
+ * background-image here with a more specific selector. Checked by eye on
+ * espanacoopera.com at 390 and 1280 px (Chromium); Firefox and Safari draw
+ * the same gradients.
+ */
+select:not([multiple]):not([size]) {
+	appearance: none;
+	-webkit-appearance: none;
+	padding-inline-end: 2.75em;
+	background-image:
+		linear-gradient(45deg, transparent 50%, currentColor 50%),
+		linear-gradient(135deg, currentColor 50%, transparent 50%);
+	background-position:
+		right calc(1em + 5px) center,
+		right 1em center;
+	background-size: 5px 5px, 5px 5px;
+	background-repeat: no-repeat;
+}
+
+/*
  * Same-page anchors (0.7.3): jumping to #something SCROLLS smoothly, and the
  * target stays in view below the sticky header. theme.json has neither
  * scroll-behavior nor scroll-padding.
