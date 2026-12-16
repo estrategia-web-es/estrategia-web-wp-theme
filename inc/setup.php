@@ -26,14 +26,14 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registers the theme text domain and theme supports.
  */
-function estrategia_web_setup(): void {
+function estrategiaweb_base_setup(): void {
 	load_theme_textdomain( 'estrategiaweb-base', get_template_directory() . '/languages' );
 
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'editor-styles' );
 	add_theme_support( 'responsive-embeds' );
 }
-add_action( 'after_setup_theme', 'estrategia_web_setup' );
+add_action( 'after_setup_theme', 'estrategiaweb_base_setup' );
 
 /**
  * templates/front-page.html only applies when the front page is a static page.
@@ -46,31 +46,31 @@ add_action( 'after_setup_theme', 'estrategia_web_setup' );
  * @param string[] $templates Template candidates.
  * @return string[]
  */
-function estrategia_web_front_page_only_when_static( array $templates ): array {
+function estrategiaweb_base_front_page_only_when_static( array $templates ): array {
 	return 'page' === get_option( 'show_on_front' ) ? $templates : array();
 }
-add_filter( 'frontpage_template_hierarchy', 'estrategia_web_front_page_only_when_static' );
+add_filter( 'frontpage_template_hierarchy', 'estrategiaweb_base_front_page_only_when_static' );
 
 /**
  * Loads the parent's own style.css (focus, skip link, anchors) on the front.
  *
  * Up to 0.7.2 nobody loaded it unless the child enqueued it (Lavandería does
- * it with the handle "estrategia-web-style"): in a child that did not, visible
+ * it with the handle "estrategiaweb-base-style"): in a child that did not, visible
  * focus and the skip link did not exist. Since 0.7.3 the parent enqueues it
  * with THAT SAME handle, so a child that already enqueued it does not
  * duplicate it (a second wp_enqueue_style of a handle is a no-op) and one that
  * did not, gets it. The trap: if a child enqueues it with ANOTHER handle, it
  * comes out twice; harmless (the same rules), but redundant: remove it.
  */
-function estrategia_web_styles(): void {
-	wp_enqueue_style( 'estrategia-web-style', get_template_directory_uri() . '/style.css', array(), estrategia_web_version() );
+function estrategiaweb_base_styles(): void {
+	wp_enqueue_style( 'estrategiaweb-base-style', get_template_directory_uri() . '/style.css', array(), estrategiaweb_base_version() );
 }
-add_action( 'wp_enqueue_scripts', 'estrategia_web_styles' );
+add_action( 'wp_enqueue_scripts', 'estrategiaweb_base_styles' );
 
 /**
  * Theme version, read once from style.css of the parent (not the child).
  */
-function estrategia_web_version(): string {
+function estrategiaweb_base_version(): string {
 	static $version = null;
 	if ( null === $version ) {
 		$version = (string) wp_get_theme( get_template() )->get( 'Version' );

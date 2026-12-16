@@ -3,6 +3,7 @@ Contributors: estrategiaweb
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +20,7 @@ EstrategiaWeb Base is a block theme made to be a parent: templates, template par
 
 = Recommended plugin =
 
-The footer includes a WhatsApp button block from the EstrategiaWeb Toolkit plugin. Without the plugin the theme works the same and the button is simply not shown.
+None is required: the theme only uses WordPress core blocks. EstrategiaWeb Toolkit (https://wordpress.org/plugins/estrategiaweb-toolkit/) is optional and adds blocks a site may want to place itself, such as a WhatsApp button, a map or a carousel.
 
 == Frequently Asked Questions ==
 
@@ -29,9 +30,15 @@ Create a child theme with `Template: estrategiaweb-base` in its style.css and re
 
 = Does it need the EstrategiaWeb Toolkit plugin? =
 
-No. The plugin (https://wordpress.org/plugins/estrategiaweb-toolkit/) adds blocks the theme can use (WhatsApp button, map, carousel, language switcher); without it, those blocks are not rendered and there is no error.
+No. The theme's templates, parts and patterns only contain core blocks. The plugin is an optional companion.
 
 == Changelog ==
+
+= 2.0.2 =
+* The footer no longer includes blocks from a plugin: templates, parts and patterns only use core blocks.
+* Functions, hooks, constants and handles now use the theme's own prefix, estrategiaweb_base_ / estrategiaweb-base-.
+* Theme URI is now https://estrategiaweb.es/estrategiaweb-base/.
+* The arrow of select fields keeps its distance from the border and takes the text colour.
 
 = 2.0.1 =
 * Theme URI now points to the theme page, https://estrategiaweb.es/tema-base/.

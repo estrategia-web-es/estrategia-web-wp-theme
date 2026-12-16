@@ -21,7 +21,8 @@
  *   aborts the whole transition, so nothing that can appear twice is named
  *   (the navigation overlay lives INSIDE the header and goes with it).
  * - WhatsApp: only the FOOTER one (footer.wp-block-template-part), which is
- *   the one on every page and where parts/footer.html puts it. One more in a
+ *   the one on every page: each child puts it in its parts/footer.html (the
+ *   parent's has none since 2.0.2). One more in a
  *   page's content (the test page has one) fades with the page: naming both
  *   would repeat the name. Measured on 06-10-2026: with plain
  *   .estrategia-web-whatsapp, /prueba-modulos/ had two and there was no

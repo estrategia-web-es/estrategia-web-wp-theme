@@ -25,7 +25,7 @@
  * How to maintain:
  * - Who: whoever touches the parent. When: if WordPress changes how it stores
  *   fontFamilies in the global settings (today, by origin: theme / custom).
- * - Tuning: filter estrategia_web_preload_fonts( string[] $urls ). Returning
+ * - Tuning: filter estrategiaweb_base_preload_fonts( string[] $urls ). Returning
  *   array() turns preloading off; a child that uses a third font at the very
  *   top (an eyebrow heading's, for example) adds it there.
  * - Edge case: a family with five weights would preload five files and compete
@@ -44,14 +44,14 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Most font faces preloaded: more would compete with the LCP image. */
-const ESTRATEGIA_WEB_PRELOAD_FONTS_MAX = 4;
+const ESTRATEGIAWEB_BASE_PRELOAD_FONTS_MAX = 4;
 
 /**
  * Font files to preload: the woff2 of the families of body text and headings.
  *
  * @return string[] Absolute URLs.
  */
-function estrategia_web_preload_font_urls(): array {
+function estrategiaweb_base_preload_font_urls(): array {
 	$slugs = array();
 	$paths = array(
 		array( 'typography', 'fontFamily' ),
@@ -80,20 +80,20 @@ function estrategia_web_preload_font_urls(): array {
 	$urls = array();
 	foreach ( array_keys( $slugs ) as $slug ) {
 		foreach ( (array) ( $families[ $slug ]['fontFace'] ?? array() ) as $face ) {
-			$url = estrategia_web_preload_font_face_url( (array) $face );
+			$url = estrategiaweb_base_preload_font_face_url( (array) $face );
 			if ( null !== $url ) {
 				$urls[] = $url;
 			}
 		}
 	}
-	$urls = array_slice( array_values( array_unique( $urls ) ), 0, ESTRATEGIA_WEB_PRELOAD_FONTS_MAX );
+	$urls = array_slice( array_values( array_unique( $urls ) ), 0, ESTRATEGIAWEB_BASE_PRELOAD_FONTS_MAX );
 
 	/**
 	 * Font files preloaded in the <head> (woff2, absolute URLs). array() turns it off.
 	 *
 	 * @param string[] $urls
 	 */
-	return array_values( array_filter( (array) apply_filters( 'estrategia_web_preload_fonts', $urls ), 'is_string' ) );
+	return array_values( array_filter( (array) apply_filters( 'estrategiaweb_base_preload_fonts', $urls ), 'is_string' ) );
 }
 
 /**
@@ -101,7 +101,7 @@ function estrategia_web_preload_font_urls(): array {
  *
  * @param array<string, mixed> $face A fontFace entry of theme.json.
  */
-function estrategia_web_preload_font_face_url( array $face ): ?string {
+function estrategiaweb_base_preload_font_face_url( array $face ): ?string {
 	if ( ! empty( $face['unicodeRange'] ) || 'normal' !== ( $face['fontStyle'] ?? 'normal' ) ) {
 		return null;
 	}
@@ -123,9 +123,9 @@ function estrategia_web_preload_font_face_url( array $face ): ?string {
  * @param array<int, array<string, string>> $resources
  * @return array<int, array<string, string>>
  */
-function estrategia_web_preload_fonts( $resources ): array {
+function estrategiaweb_base_preload_fonts( $resources ): array {
 	$resources = (array) $resources;
-	foreach ( estrategia_web_preload_font_urls() as $url ) {
+	foreach ( estrategiaweb_base_preload_font_urls() as $url ) {
 		$resources[] = array(
 			'href'        => $url,
 			'as'          => 'font',
@@ -135,4 +135,4 @@ function estrategia_web_preload_fonts( $resources ): array {
 	}
 	return $resources;
 }
-add_filter( 'wp_preload_resources', 'estrategia_web_preload_fonts' );
+add_filter( 'wp_preload_resources', 'estrategiaweb_base_preload_fonts' );

@@ -67,14 +67,14 @@
  */
 @media (prefers-reduced-motion: no-preference) {
 	.wp-block-accordion-panel {
-		--estrategia-web-accordion-time: var(--wp--custom--motion--accordion--duration, 0.25s) var(--wp--custom--motion--accordion--easing, ease-in-out);
+		--estrategiaweb-base-accordion-time: var(--wp--custom--motion--accordion--duration, 0.25s) var(--wp--custom--motion--accordion--easing, ease-in-out);
 		interpolate-size: allow-keywords;
 		overflow: clip;
 		overflow-clip-margin: 4px;
 		transition:
-			block-size var(--estrategia-web-accordion-time),
-			padding-block var(--estrategia-web-accordion-time),
-			margin-block var(--estrategia-web-accordion-time),
+			block-size var(--estrategiaweb-base-accordion-time),
+			padding-block var(--estrategiaweb-base-accordion-time),
+			margin-block var(--estrategiaweb-base-accordion-time),
 			content-visibility var(--wp--custom--motion--accordion--duration, 0.25s) allow-discrete;
 	}
 	/*
@@ -87,9 +87,9 @@
 	.wp-block-accordion-panel[hidden] {
 		block-size: 0;
 		transition:
-			block-size var(--estrategia-web-accordion-time),
-			padding-block var(--estrategia-web-accordion-time),
-			margin-block var(--estrategia-web-accordion-time),
+			block-size var(--estrategiaweb-base-accordion-time),
+			padding-block var(--estrategiaweb-base-accordion-time),
+			margin-block var(--estrategiaweb-base-accordion-time),
 			content-visibility var(--wp--custom--motion--accordion--duration, 0.25s) allow-discrete,
 			margin-inline 0s linear var(--wp--custom--motion--accordion--duration, 0.25s),
 			padding-inline 0s linear var(--wp--custom--motion--accordion--duration, 0.25s),
@@ -99,8 +99,8 @@
 	/* The answer fades in and rises on opening; fades out and drops on closing. */
 	.wp-block-accordion-panel > * {
 		transition:
-			opacity var(--estrategia-web-accordion-time),
-			translate var(--estrategia-web-accordion-time);
+			opacity var(--estrategiaweb-base-accordion-time),
+			translate var(--estrategiaweb-base-accordion-time);
 	}
 	.wp-block-accordion-panel[hidden] > * {
 		opacity: 0;

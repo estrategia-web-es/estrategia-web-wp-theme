@@ -76,7 +76,7 @@ const rel = ( file ) => path.relative( root, file ).split( path.sep ).join( '/' 
 
 function walk( dir, out = [] ) {
 	for ( const entry of fs.readdirSync( dir, { withFileTypes: true } ) ) {
-		if ( [ '.git', 'node_modules', 'tests', 'tools', 'languages' ].includes( entry.name ) ) {
+		if ( [ '.git', 'node_modules', 'dist', 'tests', 'tools', 'languages' ].includes( entry.name ) ) {
 			continue;
 		}
 		const full = path.join( dir, entry.name );

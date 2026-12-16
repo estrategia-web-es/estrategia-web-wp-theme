@@ -16,16 +16,16 @@ require_once WP_PLUGIN_DIR . '/theme-check/checkbase.php';
 global $themechecks;
 try {
 	run_themechecks_against_theme( wp_get_theme( 'estrategiaweb-base' ), 'estrategiaweb-base' );
-	$estrategia_web_out = array();
-	foreach ( $themechecks as $estrategia_web_check ) {
-		foreach ( (array) $estrategia_web_check->getError() as $estrategia_web_msg ) {
-			$estrategia_web_out[] = array(
-				'check' => get_class( $estrategia_web_check ),
-				'msg'   => trim( html_entity_decode( wp_strip_all_tags( $estrategia_web_msg ) ) ),
+	$estrategiaweb_base_out = array();
+	foreach ( $themechecks as $estrategiaweb_base_check ) {
+		foreach ( (array) $estrategiaweb_base_check->getError() as $estrategiaweb_base_msg ) {
+			$estrategiaweb_base_out[] = array(
+				'check' => get_class( $estrategiaweb_base_check ),
+				'msg'   => trim( html_entity_decode( wp_strip_all_tags( $estrategiaweb_base_msg ) ) ),
 			);
 		}
 	}
 } catch ( Throwable $e ) {
-	$estrategia_web_out = array( 'exception' => $e->getMessage(), 'at' => $e->getFile() . ':' . $e->getLine() );
+	$estrategiaweb_base_out = array( 'exception' => $e->getMessage(), 'at' => $e->getFile() . ':' . $e->getLine() );
 }
-file_put_contents( '/out/result.json', json_encode( $estrategia_web_out, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
+file_put_contents( '/out/result.json', json_encode( $estrategiaweb_base_out, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );

@@ -5,16 +5,15 @@ a **child theme** copied from a template, and the child belongs to the project
 from day one. The decision and its three conditions are in
 `E:\Repositories\armazon\decisiones\2026-10-01-wordpress-tema-padre-compartido.md`.
 
-- Requires **WordPress 7.1** and **PHP 8.1**. Current version: **1.2.0**
+- Requires **WordPress 7.1** and **PHP 8.1**. Current version: **2.0.2**
   (changelog in «Versions», at the end).
 - **Design only since 1.1.0** (14-10-2026, «one theme + one plugin»): it
-  registers no block, a WordPress.org requirement. The blocks its templates
-  and parts use (`estrategia-web/carousel`, `…/map`, `…/whatsapp`,
-  `…/language-switcher`) are modules of the **Estrategia Web** plugin
-  (`E:\Repositories\armazon-wp-sitio`, folder `modules/`). **Without the
-  plugin, or with the module switched off, the block is not rendered and
-  there is no error**: the footer comes out without the WhatsApp button, and
-  that's it.
+  registers no block, a WordPress.org requirement. **Since 2.0.2 its
+  templates, parts and patterns do not USE plugin blocks either**, only core
+  ones (the directory's review rejected them). WhatsApp, the «Cookie
+  settings» link, the map, the carousel and the language switcher are modules
+  of the **EstrategiaWeb Toolkit** plugin (`E:\Repositories\armazon-wp-sitio`,
+  folder `modules/`), and each child places them in its own parts.
 - **The cookie notice is not here either since 0.7.0**: it is the `consent`
   module of the same plugin. Without it there is no notice, and the map still
   works in two clicks.
@@ -32,8 +31,9 @@ from day one. The decision and its three conditions are in
 | its translations (`languages/`) | which cookie categories the site declares (plugin filter) |
 
 **A new block does NOT go here** (1.1.0): it goes as a module of the
-Estrategia Web plugin. The theme can only USE blocks in its templates, parts
-and patterns.
+EstrategiaWeb Toolkit plugin, and the parent does not place it in its
+templates, parts or patterns: the child does. `core/navigation-overlay-close`
+is the borderline case: it looks like ours, but it is a core block, so it stays.
 
 **What works and stores data, even if it shows on every site, does NOT go
 here**: it goes to the Estrategia Web plugin, because a site that changes
@@ -109,11 +109,11 @@ colours.
 
    If it declares none, **no cookie notice appears**, which is the normal
    case. The «Cookie settings» link is the `estrategia-web-site/consent`
-   block (`parts/footer.html` includes it; without the plugin it renders
-   nothing).
+   block: the child puts it in ITS OWN `parts/footer.html`, next to
+   `estrategia-web/whatsapp` (the parent's footer has neither since 2.0.2).
 4. The site's WhatsApp number: `wp option update estrategia_web_whatsapp_phone 34600111222`.
 5. What the child does NOT do: copy folders from the parent's `blocks/` (see
-   the trap in `inc/blocks.php`) or call `estrategia_web_*` functions outside
+   the trap in `inc/blocks.php`) or call `estrategiaweb_base_*` functions outside
    a hook (the child's `functions.php` is loaded BEFORE the parent's).
 
 ## Page transitions (0.7.5)
@@ -211,7 +211,7 @@ with it.
 **Since 1.1.0 these blocks live in the Estrategia Web plugin**, each in its
 module (`armazon-wp-sitio/modules/<block>/`), with its code, its
 `render.php` and its documentation. The summary and the notes stay here
-because the theme uses them in its templates. Their tests moved to the plugin
+because the children use them (the theme itself does not since 2.0.2). Their tests moved to the plugin
 on 17-10-2026 (armazon-wp-sitio, `modules/<block>/tests/`); the test server
 still mounts the plugin so that the theme's own tests (page-loads,
 view-transitions) see the blocks inside the theme.
@@ -277,8 +277,8 @@ installing Chromium ([tests/deps.mjs](tests/deps.mjs)). Then a NEW terminal,
 so that it sees the PATH. The tests mount the plugin, so
 its repo goes next to this one, in the same folder:
 
-    git clone https://github.com/estrategia-web-es/estrategia-web-wp-theme.git armazon-wp-padre
-    git clone https://github.com/estrategia-web-es/estrategia-web-wp-plugin.git armazon-wp-sitio
+    git clone <theme repository URL> armazon-wp-padre
+    git clone <plugin repository URL> armazon-wp-sitio
     cd armazon-wp-padre
     node tests/run.mjs
 
@@ -326,6 +326,36 @@ permalinks return the home page with 200 (the 404 is tested with `?name=`);
 and killing the parent does not kill the children (`taskkill /T`).
 
 ## Versions
+
+### 2.0.2 — 16-12-2026 (the WordPress.org review; a child MUST be touched when it moves to this parent)
+
+What the review of 09-12-2026 asked for (ticket 301412, closed on 16-12-2026
+because nobody answered it: the notices arrive by e-mail, not here).
+
+- **The footer has no plugin blocks.** A child without its own
+  `parts/footer.html` loses the WhatsApp button and the «Cookie settings»
+  link: it must bring its own. The four sites already do.
+- **The prefix follows the slug.** A child that uses any of these changes it
+  in the same deploy that changes its `Template`:
+
+  | Before | Now |
+  |---|---|
+  | functions, filters `estrategia_web_*` of the THEME: `column_image_sizes`, `critical_css_file`, `deferred_styles`, `inline_style`, `preload_fonts`, `styles_inline_size_limit` | `estrategiaweb_base_*` |
+  | handle `estrategia-web-style` | `estrategiaweb-base-style` |
+  | handles `estrategia-web-core-*` | `estrategiaweb-base-core-*` |
+  | constants `ESTRATEGIA_WEB_*` | `ESTRATEGIAWEB_BASE_*` |
+  | `<style id="estrategia-web-critical-css">` | `estrategiaweb-base-critical-css` |
+
+  **The trap:** an old filter name fails in silence (the hook is simply never
+  called), and an old handle makes style.css load twice.
+- **What does not change:** the CSS classes (`estrategia-web-posts`…), the
+  `view-transition-name`s, and everything of the PLUGIN, which keeps its
+  `estrategia_web_*` filters and options (`estrategia_web_consent_categories`,
+  `estrategia_web_whatsapp_phone`) and its `estrategia-web/…` blocks.
+- Theme URI `https://estrategiaweb.es/estrategiaweb-base/`; no links to GitHub,
+  because the repos are moving to our own GitLab.
+- 2.0.1 (08-12-2026) only changed the Theme URI. The select arrow comes from
+  `main` (01-12-2026).
 
 ### 2.0.0 — 06-11-2026 (MAJOR: name change for WordPress.org, child themes MUST be touched)
 

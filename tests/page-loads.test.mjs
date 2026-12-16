@@ -44,7 +44,7 @@ run( () =>
 		assert.ok( await notFound.getByRole( 'heading', { name: 'Página no encontrada' } ).isVisible(), '404 untranslated' );
 
 		// Home page in "latest posts" mode (Playground's): it lists posts, not
-		// the content of the first one (see estrategia_web_front_page_only_when_static).
+		// the content of the first one (see estrategiaweb_base_front_page_only_when_static).
 		const home = await newPage();
 		await home.goto( `${ BASE_URL }/` );
 		assert.ok( ( await home.locator( '.wp-block-post-template .wp-block-post-title a' ).count() ) > 0, 'the home page does not list posts' );

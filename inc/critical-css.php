@@ -20,22 +20,22 @@
  *    to ~61,000 on the home page and ~96,000 on Hostelería, navigation included
  *    (the largest, 20,776, gets in last: with 80,000 it was left out there).
  *    This is uncompressed CSS; over the network it goes gzipped, ~1/5. Filter
- *    estrategia_web_styles_inline_size_limit.
+ *    estrategiaweb_base_styles_inline_size_limit.
  * 2. The theme's stylesheets (parent and child) and plugins' stylesheets
  *    enqueued by URL go through that same mechanism: they are given the file
  *    path (wp_style_add_data 'path') and WordPress inlines them if they fit,
  *    rewriting their relative url()s. Core already does this with block
  *    stylesheets; here it is only told where the file is. Real case:
  *    estrategia-web-forms, which only appears where there is a form (Contacto)
- *    and was blocking there. Not those in estrategia_web_deferred_styles
+ *    and was blocking there. Not those in estrategiaweb_base_deferred_styles
  *    (piece 3).
  * 3. Deferred stylesheets: the handles a child returns in the
- *    estrategia_web_deferred_styles filter are requested with
+ *    estrategiaweb_base_deferred_styles filter are requested with
  *    <link rel="preload" as="style"> and become a stylesheet on arrival
  *    (onload), with <noscript> in case there is no JS. ONLY if the critical
  *    CSS exists (the child's assets/css/dist/critical.css, or the parent's;
- *    filter estrategia_web_critical_css_file): it is printed in a <style
- *    id="estrategia-web-critical-css"> exactly WHERE the first deferred
+ *    filter estrategiaweb_base_critical_css_file): it is printed in a <style
+ *    id="estrategiaweb-base-critical-css"> exactly WHERE the first deferred
  *    stylesheet was. Without critical CSS nothing is deferred: that would mean
  *    painting the page without styles.
  *
@@ -58,7 +58,7 @@
  * - Edge case: an external stylesheet (another domain, a CDN) has no file
  *   here: it stays as a <link>, blocking. A stylesheet that must NOT be inlined
  *   (because it is large, or because it is cached across pages and that pays
- *   off) is excluded with the filter estrategia_web_inline_style( bool, $handle ).
+ *   off) is excluded with the filter estrategiaweb_base_inline_style( bool, $handle ).
  * - THE TRAP: a critical CSS that drifts out of sync with the full stylesheet.
  *   What is above the fold is painted with the critical CSS and, when the full
  *   one arrives, it JUMPS (CLS). There is no error anywhere. The child's test
@@ -75,30 +75,30 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The id of the inline critical CSS. */
-const ESTRATEGIA_WEB_CRITICAL_CSS_ID = 'estrategia-web-critical-css';
+const ESTRATEGIAWEB_BASE_CRITICAL_CSS_ID = 'estrategiaweb-base-critical-css';
 
 /**
  * Raises the core's total of CSS printed inline (piece 1).
  *
  * @param mixed $limit The core's limit (20000).
  */
-function estrategia_web_styles_inline_size_limit( $limit ): int {
+function estrategiaweb_base_styles_inline_size_limit( $limit ): int {
 	/**
 	 * Bytes of stylesheets printed inline in the HTML, in total, per page.
 	 *
 	 * @param int $limit
 	 */
-	return (int) apply_filters( 'estrategia_web_styles_inline_size_limit', max( (int) $limit, 120000 ) );
+	return (int) apply_filters( 'estrategiaweb_base_styles_inline_size_limit', max( (int) $limit, 120000 ) );
 }
-add_filter( 'styles_inline_size_limit', 'estrategia_web_styles_inline_size_limit' );
+add_filter( 'styles_inline_size_limit', 'estrategiaweb_base_styles_inline_size_limit' );
 
 /**
  * Handles loaded without blocking, if there is a critical CSS (piece 3).
  *
  * @return string[]
  */
-function estrategia_web_deferred_styles(): array {
-	if ( '' === estrategia_web_critical_css() ) {
+function estrategiaweb_base_deferred_styles(): array {
+	if ( '' === estrategiaweb_base_critical_css() ) {
 		return array();
 	}
 	/**
@@ -106,13 +106,13 @@ function estrategia_web_deferred_styles(): array {
 	 *
 	 * @param string[] $handles
 	 */
-	return array_values( array_filter( (array) apply_filters( 'estrategia_web_deferred_styles', array() ), 'is_string' ) );
+	return array_values( array_filter( (array) apply_filters( 'estrategiaweb_base_deferred_styles', array() ), 'is_string' ) );
 }
 
 /**
  * The critical CSS of the theme (child first), or ''.
  */
-function estrategia_web_critical_css(): string {
+function estrategiaweb_base_critical_css(): string {
 	static $css = null;
 	if ( null === $css ) {
 		/**
@@ -120,7 +120,7 @@ function estrategia_web_critical_css(): string {
 		 *
 		 * @param string $file
 		 */
-		$file = (string) apply_filters( 'estrategia_web_critical_css_file', 'assets/css/dist/critical.css' );
+		$file = (string) apply_filters( 'estrategiaweb_base_critical_css_file', 'assets/css/dist/critical.css' );
 		$path = '' !== $file ? get_theme_file_path( $file ) : '';
 		$css  = ( '' !== $path && is_file( $path ) ) ? trim( (string) file_get_contents( $path ) ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		if ( '' !== $css ) {
@@ -137,9 +137,9 @@ function estrategia_web_critical_css(): string {
  * core prints them inline when they fit (piece 2). Runs after every enqueue
  * of wp_enqueue_scripts and before wp_maybe_inline_styles (both on wp_head, 1).
  */
-function estrategia_web_inline_theme_styles(): void {
+function estrategiaweb_base_inline_theme_styles(): void {
 	$wp_styles = wp_styles();
-	$deferred  = estrategia_web_deferred_styles();
+	$deferred  = estrategiaweb_base_deferred_styles();
 	$roots     = array(
 		get_stylesheet_directory_uri() => get_stylesheet_directory(),
 		get_template_directory_uri()   => get_template_directory(),
@@ -157,7 +157,7 @@ function estrategia_web_inline_theme_styles(): void {
 		 * @param bool   $inline
 		 * @param string $handle
 		 */
-		if ( ! apply_filters( 'estrategia_web_inline_style', true, $handle ) ) {
+		if ( ! apply_filters( 'estrategiaweb_base_inline_style', true, $handle ) ) {
 			continue;
 		}
 		$src = strtok( $style->src, '?' );
@@ -172,7 +172,7 @@ function estrategia_web_inline_theme_styles(): void {
 		}
 	}
 }
-add_action( 'wp_enqueue_scripts', 'estrategia_web_inline_theme_styles', PHP_INT_MAX );
+add_action( 'wp_enqueue_scripts', 'estrategiaweb_base_inline_theme_styles', PHP_INT_MAX );
 
 /**
  * Turns a deferred stylesheet's <link> into a non-blocking one and prints the
@@ -183,10 +183,10 @@ add_action( 'wp_enqueue_scripts', 'estrategia_web_inline_theme_styles', PHP_INT_
  * @param string $href   URL.
  * @param string $media  Media attribute.
  */
-function estrategia_web_defer_style_tag( $tag, $handle, $href, $media ): string {
+function estrategiaweb_base_defer_style_tag( $tag, $handle, $href, $media ): string {
 	static $critical_printed = false;
 	$tag = (string) $tag;
-	if ( ! in_array( $handle, estrategia_web_deferred_styles(), true ) ) {
+	if ( ! in_array( $handle, estrategiaweb_base_deferred_styles(), true ) ) {
 		return $tag;
 	}
 	$p = new WP_HTML_Tag_Processor( $tag );
@@ -199,8 +199,8 @@ function estrategia_web_defer_style_tag( $tag, $handle, $href, $media ): string 
 	$out = $p->get_updated_html() . '<noscript>' . trim( $tag ) . "</noscript>\n";
 	if ( ! $critical_printed ) {
 		$critical_printed = true;
-		$out              = sprintf( "<style id=\"%s\">\n%s\n</style>\n", ESTRATEGIA_WEB_CRITICAL_CSS_ID, estrategia_web_critical_css() ) . $out;
+		$out              = sprintf( "<style id=\"%s\">\n%s\n</style>\n", ESTRATEGIAWEB_BASE_CRITICAL_CSS_ID, estrategiaweb_base_critical_css() ) . $out;
 	}
 	return $out;
 }
-add_filter( 'style_loader_tag', 'estrategia_web_defer_style_tag', 10, 4 );
+add_filter( 'style_loader_tag', 'estrategiaweb_base_defer_style_tag', 10, 4 );

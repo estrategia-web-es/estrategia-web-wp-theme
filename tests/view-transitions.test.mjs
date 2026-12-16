@@ -5,7 +5,8 @@
  *   the new page starts WITH a transition (pagereveal carries viewTransition);
  * - the @view-transition { navigation: auto } rule is in the stylesheets;
  * - the header (the template's header) is named estrategia-web-header and the
- *   footer's WhatsApp button estrategia-web-whatsapp (this page has another
+ *   footer's WhatsApp button estrategia-web-whatsapp (it is in the test
+ *   child's parts/footer.html since 2.0.2; this page has another
  *   one in the content: the case that repeated the name), and no
  *   view-transition-name repeats on the page (a repeated name aborts the
  *   whole transition);

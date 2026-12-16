@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
  * @param array    $query Query vars built by core.
  * @param WP_Block $block The post-template block.
  */
-function estrategia_web_related_posts_query( array $query, $block ): array {
+function estrategiaweb_base_related_posts_query( array $query, $block ): array {
 	if ( empty( $block->context['query']['estrategiaWebRelated'] ) || ! is_singular() ) {
 		return $query;
 	}
@@ -47,4 +47,4 @@ function estrategia_web_related_posts_query( array $query, $block ): array {
 	}
 	return $query;
 }
-add_filter( 'query_loop_block_query_vars', 'estrategia_web_related_posts_query', 10, 2 );
+add_filter( 'query_loop_block_query_vars', 'estrategiaweb_base_related_posts_query', 10, 2 );

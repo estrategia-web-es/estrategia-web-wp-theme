@@ -27,18 +27,18 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Enqueues assets/core-blocks/<name>.css for core/<name>.
  */
-function estrategia_web_core_block_styles(): void {
+function estrategiaweb_base_core_block_styles(): void {
 	foreach ( glob( get_template_directory() . '/assets/core-blocks/*.css' ) ?: array() as $file ) {
 		$name = basename( $file, '.css' );
 		wp_enqueue_block_style(
 			'core/' . $name,
 			array(
-				'handle' => 'estrategia-web-core-' . $name,
+				'handle' => 'estrategiaweb-base-core-' . $name,
 				'src'    => get_template_directory_uri() . '/assets/core-blocks/' . $name . '.css',
 				'path'   => $file,
-				'ver'    => estrategia_web_version(),
+				'ver'    => estrategiaweb_base_version(),
 			)
 		);
 	}
 }
-add_action( 'init', 'estrategia_web_core_block_styles' );
+add_action( 'init', 'estrategiaweb_base_core_block_styles' );
