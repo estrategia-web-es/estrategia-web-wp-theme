@@ -38,7 +38,7 @@ const SLUG = "estrategiaweb-base";
 const CLI_VERSION = "3.1.61";
 const CLI_DIR = path.join(ROOT, "tools", ".cache", `playground-cli-${CLI_VERSION}`);
 const CLI = path.join(CLI_DIR, "node_modules", "@wp-playground", "cli", "wp-playground.js");
-const WP = "7.1";
+const WP = "7.2";
 
 const git = (...args) => {
   const r = spawnSync("git", ["-C", ROOT, ...args], { encoding: "utf8" });

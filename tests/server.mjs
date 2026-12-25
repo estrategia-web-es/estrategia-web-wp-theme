@@ -1,6 +1,6 @@
 // NIVEL: WORKBENCH — not a test. Starts and stops the test WordPress (Playground).
 /**
- * Local WordPress 7.1 with Playground: the parent theme, the test child theme
+ * Local WordPress 7.2 with Playground: the parent theme, the test child theme
  * and the seed, mounted from this repo. Used by tests/run.mjs; it can also be
  * launched by hand to look at the site:
  *
@@ -53,7 +53,7 @@ export function start( { log = false } = {} ) {
 	const args = [
 		playgroundCli(),
 		'server',
-		'--wp=7.1',
+		'--wp=7.2',
 		'--php=8.3',
 		`--port=${ PORT }`,
 		'--mount-dir', repo, '/wordpress/wp-content/themes/estrategiaweb-base',
