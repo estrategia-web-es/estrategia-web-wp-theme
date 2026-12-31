@@ -4,12 +4,13 @@
  * (tests/fixtures/blueprint.json) with runPHP after WordPress loads.
  *
  * It leaves: pretty permalinks, the site's WhatsApp option (the footer's
- * button uses it), and three pages:
+ * button uses it), and these pages:
  * - /prueba-modulos/ with the plugin's blocks, to see them working INSIDE
  *   the theme (page-loads, view-transitions: the content's WhatsApp button
  *   next to the footer's one is the case that repeated a view-transition-name);
  * - /prueba-acordeon/ with a core/accordion with a long answer (0.4.0);
- * - /prueba-anclas/ with a link to a #destino far below (0.7.3).
+ * - /prueba-anclas/ with a link to a #destino far below (0.7.3);
+ * - /prueba-pie/, where the test child swaps the footer (issue #6).
  * It is idempotent: if a page already exists, it rewrites it.
  *
  * 17-10-2026: the pages, posts and images of the carousel, map and WhatsApp
@@ -111,6 +112,20 @@ wp_insert_post(
 		'post_title'   => 'Prueba de anclas',
 		'post_name'    => 'prueba-anclas',
 		'post_content' => wp_slash( $anchors_content ),
+	)
+);
+
+// Footer (issue #6): the page is plain; the test child gives it a footer of
+// its own, as a child theme would (tests/footer.test.mjs).
+$existing_footer = get_page_by_path( 'prueba-pie' );
+wp_insert_post(
+	array(
+		'ID'           => $existing_footer ? $existing_footer->ID : 0,
+		'post_type'    => 'page',
+		'post_status'  => 'publish',
+		'post_title'   => 'Prueba de pie',
+		'post_name'    => 'prueba-pie',
+		'post_content' => wp_slash( '<!-- wp:paragraph --><p>Página para probar el pie.</p><!-- /wp:paragraph -->' ),
 	)
 );
 
