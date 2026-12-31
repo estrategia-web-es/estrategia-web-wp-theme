@@ -138,3 +138,87 @@ select:not([multiple]):not([size]) {
 		top: 0;
 	}
 }
+
+/*
+ * Centred footer on phones (issue #6, David: «ya desde el programa padre
+ * deberían tener los pies de página centrados»). theme.json has no media
+ * query that reaches the blocks inside a template part.
+ * - On the template part's wrapper, so it also covers the footer a child
+ *   builds: text centred and rows, grids and columns one block under another.
+ *   Buttons, social icons and horizontal menus stay as centred wrapping rows.
+ * - Specificity: the plain text-align has none. What has to beat core's layout
+ *   classes (.wp-container-*, .items-justified-*, both 0,1,0) is
+ *   «html :where(footer) .one-class», 0,1,1. A pure :where() rule
+ *   would lose to core, and at 0,1,0 the stylesheet order would decide. A child
+ *   that wants something else writes a normal rule with two classes, without
+ *   !important. Only left/right aligned text and floated blocks weigh more
+ *   (0,2,1; three classes to override), because core aligns and floats them
+ *   with 0,2,0 (:root .has-text-align-left).
+ * - Known limit: a constrained group justified left gets !important margins
+ *   from core, and this does not override them.
+ * How to maintain: a new kind of footer content that stays on the left gets
+ * its selector here and a case in tests/footer.test.mjs.
+ */
+@media (width < 600px) {
+	:where(.wp-site-blocks > footer.wp-block-template-part) {
+		text-align: center;
+	}
+	html :where(.wp-site-blocks > footer.wp-block-template-part) [class]:is(.has-text-align-left, .has-text-align-right) {
+		text-align: center;
+	}
+
+	/* Row and stack groups: a fixed or fill width must not become a height. */
+	html :where(.wp-site-blocks > footer.wp-block-template-part) .is-layout-flex:where(.wp-block-group) {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: center;
+	}
+	html :where(.wp-site-blocks > footer.wp-block-template-part) .is-layout-flex:where(.wp-block-group) > :where(*) {
+		flex-basis: auto;
+		max-inline-size: 100%;
+	}
+
+	html :where(.wp-site-blocks > footer.wp-block-template-part) .is-layout-grid:where(.wp-block-group) {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+	}
+	html :where(.wp-site-blocks > footer.wp-block-template-part) .is-layout-grid:where(.wp-block-group) > :where(*) {
+		grid-column: auto;
+	}
+
+	/* Columns kept side by side on mobile. Grid and not a flex column: a width
+	   set on a column (inline flex-basis) would turn into its height. */
+	html :where(.wp-site-blocks > footer.wp-block-template-part) .is-not-stacked-on-mobile:where(.wp-block-columns) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	html :where(.wp-site-blocks > footer.wp-block-template-part) :is(.wp-block-buttons, .wp-block-social-links) {
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+	}
+
+	html :where(.wp-site-blocks > footer.wp-block-template-part) .wp-block-navigation {
+		--navigation-layout-justification-setting: center;
+		--navigation-layout-justify: center;
+		--navigation-layout-align: center;
+		justify-content: center;
+	}
+	html :where(.wp-site-blocks > footer.wp-block-template-part) .is-vertical:where(.wp-block-navigation) {
+		align-items: center;
+	}
+
+	html :where(.wp-site-blocks > footer.wp-block-template-part) :is(.wp-block-list, .wp-block-page-list, .wp-block-categories-list, .wp-block-archives-list, .wp-block-latest-posts__list) {
+		padding-inline-start: 0;
+		list-style-position: inside;
+	}
+
+	html :where(.wp-site-blocks > footer.wp-block-template-part) :is(.wp-block-image, .wp-block-site-logo) {
+		margin-inline: auto;
+	}
+	html :where(.wp-site-blocks > footer.wp-block-template-part) [class]:is(.alignleft, .alignright) {
+		float: none;
+		margin-inline: auto;
+	}
+}
